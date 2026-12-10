@@ -136,10 +136,6 @@ body{
 .skill-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent), color-mix(in srgb,var(--accent) 60%, #0000));border-radius:999px}
 
 /* projects */
-.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
-.project-card{display:flex;background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
-.project-thumb{width:240px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center}
-.project-body{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .project-links a{color:var(--accent);text-decoration:none;margin-right:.6rem}
 
 /* photography grid */
@@ -270,7 +266,6 @@ body{
 @media (max-width:1000px){
   .hero-grid{grid-template-columns:1fr}
   .about-grid{grid-template-columns:1fr}
-  .projects-grid{grid-template-columns:1fr}
   .skills-grid{grid-template-columns:1fr}
   .photo-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -646,15 +641,7 @@ body{
   transform: scale(1.2);
 }
 
-.project-card{
-  transition:all .3s ease;
-}
-
-.project-card:hover{
-  transform:translateY(-10px);
-  box-shadow:0 15px 40px rgba(0,255,255,.15);
-}
-
+/* ===== Tech stack chips (dot colour = kind of tech) ===== */
 .tech-stack{
   display:flex;
   flex-wrap:wrap;
@@ -663,11 +650,166 @@ body{
 }
 
 .tech-stack span{
-  padding:6px 12px;
-  border-radius:20px;
-  background:rgba(0,255,255,.1);
-  border:1px solid rgba(0,255,255,.2);
-  font-size:.8rem;
+  --dot:var(--accent);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 12px 5px 10px;
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(26,188,156,.10), rgba(26,188,156,.03));
+  border:1px solid rgba(26,188,156,.22);
+  font-size:.78rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+.tech-stack span::before{
+  content:'';
+  width:7px; height:7px; border-radius:50%;
+  background:var(--dot);
+  box-shadow:0 0 8px var(--dot);
+}
+.tech-stack span:hover{
+  transform:translateY(-2px);
+  border-color:var(--dot);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+.tech-stack .t-lang{--dot:#f5b041}  /* languages */
+.tech-stack .t-fw{--dot:#1abc9c}    /* frameworks & libraries */
+.tech-stack .t-db{--dot:#a78bfa}    /* databases */
+.tech-stack .t-ai{--dot:#f472b6}    /* AI */
+.tech-stack .t-plat{--dot:#60a5fa}  /* platforms & cloud */
+
+/* ===== Project showcase: phone / laptop mockups ===== */
+.showcase-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:center;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--glass);
+}
+.showcase-row:last-child{border-bottom:0}
+.showcase-row:nth-child(even) .device{order:2}
+
+/* rows use the site's .reveal observer; animate the parts instead of the whole row */
+.showcase-row.reveal{opacity:1;transform:none}
+.showcase-row .device,
+.showcase-row .showcase-text{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.showcase-row .device{transform:translateX(-60px) rotate(-3deg)}
+.showcase-row:nth-child(even) .device{transform:translateX(60px) rotate(3deg)}
+.showcase-row .showcase-text{transform:translateY(30px);transition-delay:.15s}
+.showcase-row.visible .device,
+.showcase-row.visible .showcase-text{opacity:1;transform:none}
+
+.showcase-text h3{font-size:1.6rem;margin:0 0 .5rem}
+.showcase-text .project-sub{margin:-.35rem 0 .7rem;color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.highlights{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.4rem}
+.highlights li{position:relative;padding-left:1.1rem;font-size:.92rem;color:var(--muted)}
+.highlights li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+.screens{position:relative;overflow:hidden;background:#000}
+.screens img,
+.screens video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:top;
+  opacity:0; transition:opacity .8s;
+}
+.screens .on{opacity:1}
+
+.phone{
+  width:250px; margin:auto; padding:10px; border-radius:38px; background:#0a0a0a;
+  box-shadow:0 0 0 2px #2a2a2a, 0 25px 60px rgba(0,0,0,.5), 0 0 60px rgba(26,188,156,.15);
+}
+.phone .screens{aspect-ratio:540/1054;border-radius:28px}
+.phone .screens::before{
+  content:''; position:absolute; top:8px; left:50%; translate:-50%; z-index:3;
+  width:70px; height:18px; border-radius:10px; background:#0a0a0a;
+}
+
+.laptop{width:100%;max-width:520px;margin:auto}
+.laptop .lid{
+  padding:12px 12px 18px; background:#0c0c0c; border-radius:16px 16px 0 0;
+  box-shadow:0 0 0 2px #2a2a2a, 0 25px 60px rgba(0,0,0,.45), 0 0 60px rgba(26,188,156,.12);
+}
+.laptop .screens{aspect-ratio:16/9;border-radius:4px}
+.laptop .screens img,.laptop .screens video{object-fit:contain;object-position:center} /* show the whole recording, never crop */
+.laptop .base{height:14px;margin:0 -7%;border-radius:0 0 16px 16px;background:linear-gradient(#3a3a3a,#141414)}
+
+/* laptop + phone together (Medi-radar) */
+.device.combo{position:relative;padding:0 0 2.5rem}
+.device.combo .laptop{margin:0 auto 0 0;max-width:460px}
+.device.combo .phone{position:absolute;right:0;bottom:0;width:130px;padding:6px;border-radius:22px}
+.device.combo .phone .screens{border-radius:17px}
+.device.combo .phone .screens::before{width:40px;height:10px;top:5px}
+
+/* screen-cycle dots (added by js/script.js) */
+.dots{display:flex;gap:6px;justify-content:center;margin-top:1rem}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4;transition:all .3s}
+.dots i.on{background:var(--accent);opacity:1;width:20px;border-radius:4px}
+
+/* small "More on GitHub" button under the projects */
+.more-projects{display:flex;justify-content:center;margin-top:1.5rem}
+.more-btn{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.45rem 1.1rem; border-radius:999px; font-size:.9rem;
+  color:var(--accent); text-decoration:none; border:1px solid var(--accent);
+  transition:background .25s,color .25s,box-shadow .25s;
+}
+.more-btn span{transition:transform .25s}
+.more-btn:hover{background:var(--accent);color:#04110e;box-shadow:0 8px 24px rgba(26,188,156,.3)}
+.more-btn:hover span{transform:translateX(4px)}
+
+/* swipe dots under the carousel (phones only; added by js/script.js) */
+.showcase-dots{display:none}
+
+/* Phones & small tablets: swipeable carousel, one compact card per project */
+@media (max-width:820px){
+  .showcase{
+    position:relative;
+    display:flex; gap:14px;
+    overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+    margin:0 -2rem; padding:.5rem 2rem 1rem;        /* bleed to screen edges so the next card peeks in */
+    scrollbar-width:none;
+  }
+  .showcase::-webkit-scrollbar{display:none}
+  .showcase-row{
+    flex:0 0 86%; scroll-snap-align:center;
+    grid-template-columns:1fr; gap:1rem; padding:1.1rem;
+    background:var(--panel); border:1px solid rgba(26,188,156,.15); border-radius:18px;
+  }
+  .showcase-row:last-child{border-bottom:1px solid rgba(26,188,156,.15)}
+  .showcase-row:nth-child(even) .device{order:0}
+  .showcase-row .device,
+  .showcase-row:nth-child(even) .device{transform:scale(.95)}   /* gentle fade-zoom instead of side slides */
+  .showcase-row .showcase-text{transform:translateY(12px)}
+
+  .phone{width:140px;padding:7px;border-radius:26px}
+  .phone .screens{border-radius:20px}
+  .phone .screens::before{width:44px;height:11px;top:5px}
+  .laptop .lid{padding:8px 8px 12px;border-radius:12px 12px 0 0}
+  .device.combo{padding-bottom:1.5rem}
+  .device.combo .phone{width:78px;padding:4px;border-radius:14px}
+  .device.combo .phone .screens{border-radius:11px}
+  .device.combo .phone .screens::before{display:none}
+  .dots{margin-top:.6rem}
+
+  .showcase-text h3{font-size:1.3rem;margin-bottom:.3rem}
+  .showcase-text p{font-size:.9rem;margin:0}
+  .showcase-text .project-sub{font-size:.68rem;margin:-.2rem 0 .5rem}
+  .highlights{display:none}
+  .tech-stack{margin:10px 0;gap:6px}
+  .tech-stack span{font-size:.7rem;padding:4px 9px 4px 8px}
+
+  .showcase-dots{display:flex;justify-content:center;gap:8px;margin-top:.4rem}
+  .showcase-dots button{
+    width:8px;height:8px;padding:0;border:0;border-radius:50%;cursor:pointer;
+    background:var(--muted);opacity:.4;transition:all .3s;
+  }
+  .showcase-dots button.on{background:var(--accent);opacity:1;width:22px;border-radius:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  .showcase-row .device,.showcase-row .showcase-text,.screens img,.screens video{transition:none}
 }
 
 .empty-tag{
