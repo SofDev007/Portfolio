@@ -153,7 +153,11 @@
     if (form && formMsg) {
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true; // stops double sends while FormSubmit is slow
         formMsg.textContent = "Sending...";
+        // FormSubmit's free servers can take 5–20 s: reassure after 4 s, give up after 25 s.
+        const slow = setTimeout(() => { formMsg.textContent = "Still sending, this can take a few seconds..."; }, 4000);
 
         try {
           const data = Object.fromEntries(new FormData(form).entries());
@@ -164,6 +168,7 @@
               "Accept": "application/json",
             },
             body: JSON.stringify(data),
+            signal: AbortSignal.timeout(25000),
           });
 
           if (!response.ok) throw new Error("HTTP " + response.status);
@@ -172,7 +177,12 @@
           form.reset();
         } catch (err) {
           console.error("Form submit error:", err);
-          formMsg.textContent = "Something went wrong — email me at arnavjaiswal.aj@gmail.com";
+          formMsg.textContent = err.name === "TimeoutError"
+            ? "The mail service isn't responding. Please email me at arnavjaiswal.aj@gmail.com"
+            : "Something went wrong — email me at arnavjaiswal.aj@gmail.com";
+        } finally {
+          clearTimeout(slow);
+          btn.disabled = false;
         }
       });
     }
