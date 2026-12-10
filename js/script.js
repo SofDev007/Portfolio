@@ -100,6 +100,52 @@
       reveals.forEach(r => obs.observe(r));
     }
 
+    /*
+       Project showcase: cycle phone screens with dots (every 2.6 s)
+         */
+    document.querySelectorAll('.showcase .phone .screens').forEach(screens => {
+      const imgs = [...screens.querySelectorAll('img')];
+      if (imgs.length < 2) return;
+      const dots = document.createElement('div');
+      dots.className = 'dots';
+      dots.innerHTML = '<i></i>'.repeat(imgs.length);
+      screens.closest('.device').appendChild(dots);
+      const marks = [...dots.children];
+      let i = 0;
+      marks[0].classList.add('on');
+      if (prefersReduced) return; // no auto-advance for reduced-motion users
+      setInterval(() => {
+        i = (i + 1) % imgs.length;
+        imgs.forEach((img, k) => img.classList.toggle('on', k === i));
+        marks.forEach((m, k) => m.classList.toggle('on', k === i));
+      }, 2600);
+    });
+
+    /*
+       Project showcase on phones: swipe dots (CSS hides them on desktop)
+         */
+    const showcase = document.querySelector('.showcase');
+    if (showcase) {
+      const rows = [...showcase.children];
+      const nav = document.createElement('div');
+      nav.className = 'showcase-dots';
+      rows.forEach((row, k) => {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', `Show project ${k + 1}: ${row.querySelector('h3').textContent}`);
+        b.addEventListener('click', () => showcase.scrollTo({ left: row.offsetLeft - (showcase.clientWidth - row.clientWidth) / 2 }));
+        nav.appendChild(b);
+      });
+      showcase.after(nav);
+      const btns = [...nav.children];
+      const sync = () => {
+        const mid = showcase.scrollLeft + showcase.clientWidth / 2;
+        const k = Math.max(0, rows.findIndex(r => r.offsetLeft + r.offsetWidth > mid));
+        btns.forEach((b, j) => b.classList.toggle('on', j === k));
+      };
+      showcase.addEventListener('scroll', sync, { passive: true });
+      sync();
+    }
+
     // CONTACT FORM → FormSubmit AJAX (returns JSON, CORS enabled)
     const form = document.getElementById("contactForm");
     const formMsg = document.getElementById("formMsg");

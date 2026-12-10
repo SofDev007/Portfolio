@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Arnav Jaiswal — Creative Coder | Photographer | Explorer</title>
   <meta name="description" content="Arnav Jaiswal - Creative coder, photographer, explorer. Passionate about AI and software development." />
-  <link rel="stylesheet" href="style/style.css" />
+  <link rel="stylesheet" href="style/style.css?v=4" />
   <link rel="icon" href="assets/favicon_32x32.jpg" />
 </head>
 <body>
@@ -126,66 +126,127 @@
     <h2>Projects</h2>
     <p class="muted">Selected projects — click visit for the live preview.</p>
 
-    <div class="projects-grid">
+    <!-- Device showcase: each project in a phone/laptop frame. Chip colours: t-lang language, t-fw framework,
+         t-db database, t-ai AI, t-plat platform/cloud. Screens with several images cycle automatically (js/script.js). -->
+    <div class="showcase">
+
+      <!-- JARX -->
+      <article class="showcase-row reveal">
+        <div class="device">
+          <div class="phone"><div class="screens">
+            <img class="on" src="assets/projects/jarx-home.jpg" alt="JARX home screen">
+            <img src="assets/projects/jarx-player.jpg" alt="JARX player" loading="lazy">
+            <img src="assets/projects/jarx-lyrics.jpg" alt="JARX synced lyrics" loading="lazy">
+            <img src="assets/projects/jarx-video.jpg" alt="JARX music video" loading="lazy">
+          </div></div>
+        </div>
+        <div class="showcase-text">
+          <h3>JARX</h3>
+          <p class="project-sub">Jaiswal Audio Response eXperience</p>
+          <p>An ad-free Android music player with a Rust engine under a Flutter UI. Every music source runs as a sandboxed WebAssembly plugin, so new sources can be added without touching the app.</p>
+          <ul class="highlights">
+            <li>JioSaavn, YouTube Music and your local files together in one library</li>
+            <li>Learns your taste on-device for smart shuffle, with nothing sent to a server</li>
+            <li>Synced lyrics, 1080p music videos and a 300 MB replay cache for offline play</li>
+            <li>Google sign-in syncs your library across phones; the app updates itself</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="t-fw">Flutter</span><span class="t-lang">Dart</span><span class="t-lang">Rust</span><span class="t-plat">WebAssembly</span><span class="t-plat">Cloudflare Workers</span><span class="t-db">Cloudflare D1</span><span class="t-plat">Android</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-project" href="https://github.com/SofDev007/JARX/releases/latest" target="_blank" rel="noopener">Download APK</a>
+            <a class="btn-project secondary" href="https://github.com/SofDev007/JARX" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Medi-radar: admin dashboard on the laptop, passenger/driver apps on the phone -->
+      <article class="showcase-row reveal">
+        <div class="device combo">
+          <div class="laptop"><div class="lid"><div class="screens">
+            <img class="on" src="assets/projects/medi-admin-live-map.jpg" alt="Medi-radar admin live map" loading="lazy">
+          </div></div><div class="base"></div></div>
+          <div class="phone"><div class="screens">
+            <img class="on" src="assets/projects/medi-passenger-home.jpg" alt="Medi-radar passenger app" loading="lazy">
+            <img src="assets/projects/medi-passenger-journey.jpg" alt="Medi-radar journey planner" loading="lazy">
+            <img src="assets/projects/medi-driver-home.jpg" alt="Medi-radar driver app" loading="lazy">
+          </div></div>
+        </div>
+        <div class="showcase-text">
+          <h3>Medi-radar</h3>
+          <p>Real-time city bus tracking for Indian cities: live bus positions from drivers' phones, arrival times for every stop, journey planning with transfers, and SOS alerts that reach the depot in seconds.</p>
+          <div class="tech-stack">
+            <span class="t-fw">Node.js</span><span class="t-fw">Express</span><span class="t-fw">Socket.IO</span><span class="t-db">MongoDB</span><span class="t-fw">React Native (Expo)</span><span class="t-fw">MapLibre</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-project secondary" href="https://github.com/SofDev007/Medi-radar" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
 
       <!-- EduBot -->
-      <article class="project-card">
-        <div class="project-body">
+      <article class="showcase-row reveal">
+        <div class="device">
+          <div class="laptop"><div class="lid"><div class="screens">
+            <video class="on" src="assets/projects/edubot-demo.mp4" poster="assets/projects/edubot-poster.jpg" autoplay muted loop playsinline aria-label="EduBot demo"></video>
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="showcase-text">
           <h3>EduBot</h3>
           <p>An adaptive quiz system powered by AI — personalizes every question based on how you perform, identifying weak spots in real-time.</p>
           <div class="tech-stack">
-            <span>Flask</span><span>Python</span><span>MySQL</span><span>Botpress</span><span>NLP</span><span>REST API</span>
+            <span class="t-fw">Flask</span><span class="t-lang">Python</span><span class="t-db">MySQL</span><span class="t-ai">Botpress</span><span class="t-ai">NLP</span><span class="t-plat">REST API</span>
           </div>
           <div class="project-links">
-             <a class="btn-project" href="https://edubot-y4sk.onrender.com/auth/login" target="_blank">Visit</a>
-            <a class="btn-project secondary" href="https://github.com/SofDev007/EduBot" target="_blank">GitHub</a>
+            <a class="btn-project" href="https://edubot-y4sk.onrender.com/auth/login" target="_blank" rel="noopener">Visit</a>
+            <a class="btn-project secondary" href="https://github.com/SofDev007/EduBot" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </article>
 
       <!-- Code Escape Room -->
-      <article class="project-card featured">
-        <div class="project-body">
+      <article class="showcase-row reveal">
+        <div class="device">
+          <div class="laptop"><div class="lid"><div class="screens">
+            <video class="on" src="assets/projects/cer-demo.mp4" poster="assets/projects/cer-poster.jpg" autoplay muted loop playsinline aria-label="Code Escape Room demo"></video>
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="showcase-text">
           <h3>Code Escape Room</h3>
           <p>Interactive coding puzzle game featuring progressive challenges, hints, and real-time puzzle progression.</p>
           <div class="tech-stack">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST API</span><span>NVIDIA NIM</span><span>PHP</span><span>MySQL</span>
+            <span class="t-lang">HTML</span><span class="t-lang">CSS</span><span class="t-lang">JavaScript</span><span class="t-plat">REST API</span><span class="t-ai">NVIDIA NIM</span><span class="t-lang">PHP</span><span class="t-db">MySQL</span>
           </div>
           <div class="project-links">
-            <a class="btn-project" href="https://code-escape-room-kk9h.onrender.com/" target="_blank">Visit</a>
-            <a class="btn-project secondary" href="https://github.com/SofDev007/Code-Escape-Room" target="_blank">GitHub</a>
+            <a class="btn-project" href="https://code-escape-room-kk9h.onrender.com/" target="_blank" rel="noopener">Visit</a>
+            <a class="btn-project secondary" href="https://github.com/SofDev007/Code-Escape-Room" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </article>
 
       <!-- RapidReport -->
-      <article class="project-card">
-        <div class="project-body">
+      <article class="showcase-row reveal">
+        <div class="device">
+          <div class="laptop"><div class="lid"><div class="screens">
+            <img class="on" src="assets/projects/rapidreport-home.jpg" alt="RapidReport home page" loading="lazy">
+          </div></div><div class="base"></div></div>
+        </div>
+        <div class="showcase-text">
           <h3>RapidReport</h3>
           <p>Web-based crime reporting and awareness platform with SQL-backed report management, admin controls, and interactive reporting workflows.</p>
           <div class="tech-stack">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQL</span><span>DBMS</span><span>Wordpress</span>
+            <span class="t-lang">HTML</span><span class="t-lang">CSS</span><span class="t-lang">JavaScript</span><span class="t-db">SQL</span><span class="t-db">DBMS</span><span class="t-fw">Wordpress</span>
           </div>
           <div class="project-links">
-            <a class="btn-project" href="https://rapidreport-dc5l.onrender.com/" target="_blank">Visit</a>
-            <a class="btn-project secondary" href="https://github.com/SofDev007/RapidReport" target="_blank">GitHub</a>
+            <a class="btn-project" href="https://rapidreport-dc5l.onrender.com/" target="_blank" rel="noopener">Visit</a>
+            <a class="btn-project secondary" href="https://github.com/SofDev007/RapidReport" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </article>
+    </div>
 
-      <!-- TruthLens AI -->
-      <article class="project-card">
-        <div class="project-body">
-          <h3>TruthLens AI</h3>
-          <p>AI-powered misinformation and deepfake detection platform supporting text, image, video and URL credibility analysis with Explainable AI.</p>
-          <div class="tech-stack">
-            <span>FastAPI</span><span>Python</span><span>OpenCV</span><span>SQLite</span><span>NLP</span><span>AI/ML</span>
-          </div>
-          <div class="project-links">
-            <a class="btn-project secondary" href="https://github.com/SofDev007/Truth-Lens-AI" target="_blank">GitHub</a>
-          </div>
-        </div>
-      </article>
+    <div class="more-projects">
+      <a class="more-btn" href="https://github.com/SofDev007" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -283,6 +344,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=4"></script>
 </body>
 </html>
